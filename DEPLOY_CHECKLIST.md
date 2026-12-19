@@ -251,6 +251,27 @@ cf는 `wrangler.jsonc`를 읽지 않으므로 `cf … ./public`처럼 사이트 
 - [x] 사진 카드 붙이기 / 큰 사진은 거절되는지 — 사진 카드는 휴대폰·Aside에서 성공, 실제 Storage에 2.1MB 파일과 사진이 아닌 파일을 직접 올려 보니 둘 다 거절(400)
 - [x] 코드에 service_role key·비밀번호가 없는지 (`git grep -i service_role`) — `public/`에는 "넣지 말라"는 주석 한 줄뿐, 코드의 키는 공개용 `sb_publishable_…` 하나, secret 키·비밀번호 없음
 
+## 4단계 — 내 도메인 붙이기 (`moa.jangyumin.org`)
+
+도메인 `jangyumin.org`(2026-12-19 Cloudflare에서 등록, 같은 Cloudflare 계정)에 서브도메인 `moa`로 모아보드를 연결한다. 이름 후보 moa · board · moaboard · app · 서브도메인 없이(루트) 중 **moa** 선택 — 짧고 앱 이름이 보이며, 루트 주소는 개인 사이트용으로 남겨 둔다.
+
+- [x] Aside로 Cloudflare 확인: 도메인 목록에 `jangyumin.org` Active · Free, DNS 기록 0개(겹치는 이름 없음)
+- [x] Aside로 Cloudflare 대시보드 → Workers & Pages → `moa-board` → Domains → **Add Domain** → `jangyumin.org` → 서브도메인 `moa` (Production) → Add domain
+  - DNS에 `moa.jangyumin.org` → Worker `moa-board` (Proxied) 기록이 저절로 생김
+  - 약 5분 뒤 HTTPS 인증서 발급, 접속 200
+- [x] Aside로 Supabase → Authentication → URL Configuration
+  - Site URL: `https://moa-board.moa-board.workers.dev` → **`https://moa.jangyumin.org`** (가입 확인 메일의 기본 주소)
+  - Redirect URLs에 `https://moa.jangyumin.org/**` 추가 → 모두 3개 (옛 workers.dev 주소 · 내 컴퓨터 미리 보기는 그대로 둠)
+- [x] 새 주소 확인 (Aside)
+  - README·wrangler.jsonc·체크리스트·SQL 404 ✅ · 인증서 `jangyumin.org` (2027-02-17까지, Cloudflare가 저절로 갱신)
+  - 안내 띠 없음 · 비로그인 대시보드 → `moa.jangyumin.org/login` · 없는 보드 안내 · 손님에게 "내 보드"·지우기 버튼 없음 ✅
+  - 두 탭 "실시간" · 다른 탭에 1~2초 안에 카드 나타남 · 새로고침 후에도 남음 · 콘솔 오류 없음 ✅
+  - 시험 보드·시험 계정(Claude가 SQL로 만든 것) 지움
+- [x] 옛 주소 `moa-board.moa-board.workers.dev`도 계속 열림 (같은 Worker, 같은 데이터)
+- [ ] **[사용자]** 새 주소에서 로그인해 보기 (로그인은 주소마다 따로라 새 주소에서는 한 번 더 로그인)
+- [ ] _(선택)_ 옛 workers.dev 주소를 끄거나 새 주소로 보내기 — 지금은 이미 나눠 준 링크가 깨지지 않게 그대로 둠
+- [ ] _(알아 둘 것)_ 도메인은 1년마다 갱신 (만료 2027-12-19, Cloudflare Registrar)
+
 ## 운영하면서
 
 - [ ] Supabase 무료 프로젝트는 **일정 기간 사용이 없으면 일시 정지**됨 → 수업·행사 전에 한 번 열어 두기
