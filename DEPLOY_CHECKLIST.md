@@ -294,8 +294,11 @@ Clarity: 방문자가 어디를 누르고 어디까지 스크롤하는지(히트
   - **실제 주소(`moa.jangyumin.org`, `moa-board.moa-board.workers.dev`)에서만 켜짐** — 내 컴퓨터·미리 보기 주소의 시험 방문이 통계에 섞이지 않게
   - 내 컴퓨터에서 확인: 네 화면 모두 코드는 있고 Clarity는 꺼져 있음, 화면 정상, 콘솔 오류 없음 · 태그 파일 `clarity.ms/tag/zvf6e81yqo` 200
 - [x] cf로 미리 보기 주소에 올려 확인: `https://clarity-moa-board.moa-board.workers.dev` (버전 `0430f0c5-141f-4631-ba94-563b30d543da`) — 세 화면 정상, 카드 3장 보임, 코드는 있고 Clarity는 꺼짐(미리 보기 주소라서), 콘솔 오류 없음
-- [ ] **[사용자]** 승인 후 실제 주소 배포: `cf workers deployments create` 로 `0430f0c5…`에 100%
-- [ ] 실제 주소에서 Clarity 태그가 불러와지는지 확인 (Aside)
+- [x] **[사용자]** 승인 후 실제 주소 배포: `cf workers deployments create` 로 `0430f0c5…`에 100% → 배포 `d0a512cb-65b8-41ee-93cf-3e4244a5fe07` (2026-12-19), 두 주소 모두 반영
+- [x] 실제 주소에서 Clarity 태그가 불러와지는지 확인 (Aside) — 첫 화면·보드 화면에서 `clarity.ms/tag/zvf6e81yqo` 불러옴, 화면 정상, 콘솔 오류 없음
+  - ⚠️ **Aside는 Clarity 본 스크립트(`scripts.clarity.ms`)를 막음** (추적 차단) → Aside로 연 방문은 Clarity에 기록되지 않음. 본 스크립트는 바깥에서 정상(200)이라 일반 Chrome·Safari·휴대폰 방문은 기록될 것
+  - 참고: Cloudflare가 저절로 넣는 방문 통계(`static.cloudflareinsights.com/beacon`)도 페이지에 있음
+- [ ] **[사용자]** 일반 브라우저(Safari·휴대폰)로 `moa.jangyumin.org`를 열어 몇 번 누르고 스크롤하기 → Clarity가 "설치 완료"로 바뀌는지 보기 (지금은 "Almost there!")
 - [ ] Clarity 대시보드에 데이터가 들어오는지 확인 — 몇 시간 걸릴 수 있음
 - [ ] **[사용자]** 정하기: 가입 안내 옆에 「방문 분석 도구(Microsoft Clarity) 사용」 안내를 더할지 (Clarity 이용 약관은 사이트에 개인정보 안내를 두도록 요구함)
 
