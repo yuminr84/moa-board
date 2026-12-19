@@ -157,10 +157,19 @@ SQL 파일: `supabase/migrations/20261219062223_rls_policies_and_realtime.sql` (
 ### 2-4. 사진 저장 (Storage)
 
 지금은 사진을 카드 안에 통째로(data URL) 넣고 있어서 DB가 금방 커집니다.
+SQL 파일: `supabase/migrations/20261219062532_card_images_storage.sql` (2026-12-19 적용)
 
-- [ ] Storage 버킷 `card-images` 생성 (public 읽기)
-- [ ] 업로드 규칙: 이미지 파일만, 크기 제한(예: 2MB)
-- [ ] 카드에는 사진 대신 `image_url`만 저장
+- [x] Storage 버킷 `card-images` 생성 (public 읽기 — 사진 주소로 누구나 보기)
+- [x] 업로드 규칙: 이미지 파일만(JPEG·PNG·WebP), 크기 제한 2MB (앱은 긴 변 800px JPEG로 줄여 올려서 보통 100KB 안팎)
+- [x] _(추가)_ 파일 위치 규칙 `card-images/<보드 id>/<파일 이름>.jpg` — 있는 보드 폴더에만 누구나 올리기, 지우기는 그 보드 주인만, 목록 훑어보기·덮어쓰기는 아무도 못 함
+- [ ] 카드에는 사진 대신 `image_url`만 저장 → 2-5 코드에서 처리 (`image_url` 칸은 2-2에서 만듦)
+- [x] 시험 (시험 데이터는 모두 되돌림, 시험 후 파일 0 · 보드 0 · 시험 계정 0 확인)
+  - DB 규칙: 있는 보드 폴더에 올리기 ✅ · 없는 보드 폴더 ❌막힘 · 폴더 없이 맨 위 ❌막힘 · 목록 훑어보기 0개 · 덮어쓰기 0개
+  - 지우기 규칙 계산: 다른 사람 ❌ · 보드 주인 ✅ (Supabase가 SQL로 파일 지우기를 막아 두어서, 실제 지우기는 2-5에서 앱으로 확인)
+  - Storage API로 실제 전송: 텍스트 파일 ❌415 · 2.1MB 사진 ❌413 · 없는 보드 폴더 ❌403 · 파일 목록 `[]`
+- [x] Supabase 보안 점검 경고 0건, Aside Storage 화면에 `card-images` (Public · 2 MB · image/jpeg, image/png, image/webp) 보임
+- [ ] _(추가, 2-5에서)_ 카드를 지울 때 사진 파일도 같이 지우기 (저절로 지워지지 않음)
+- [ ] _(추가, 2-5에서)_ 사진은 매번 새 이름(무작위 번호)으로 올리기 (덮어쓰기를 막아 두었으므로)
 
 ### 2-5. 코드 바꾸기
 
