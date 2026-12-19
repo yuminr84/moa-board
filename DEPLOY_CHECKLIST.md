@@ -232,8 +232,12 @@ cf는 `wrangler.jsonc`를 읽지 않으므로 `cf … ./public`처럼 사이트 
   - 두 탭 "실시간" · 한 탭에서 붙인 카드가 다른 탭에 **1~2초 안에** 나타남 (3번 반복) ✅ · 콘솔 오류 없음
   - ⚠️ 처음 한 번은 다른 탭에 10초 안에 안 나타남 (카드는 DB에 저장됨). 다시 한 3번은 모두 통과 → 실제 주소에서 한 번 더 지켜보기
   - 시험 보드·시험 계정(Claude가 SQL로 만든 것) 지움
-- [ ] 실제 주소에 올리기: `cf workers deployments create` 로 새 버전에 100%
-- [ ] 실제 주소 `https://moa-board.moa-board.workers.dev`에서 Aside로 다시 확인
+- [x] 실제 주소에 올리기 (2026-12-19, 사용자가 미리 보기 확인 후 승인): `cf workers deployments create --worker moa-board --strategy percentage --versions '[{"version_id":"d95f2d2e-5c71-49a1-94ec-2a8e4d643170","percentage":100}]'` → 배포 `73058889-cd50-45e0-8bb2-5f07e68aa797`
+  - 실제 주소 app.js가 Supabase 코드로 바뀐 것 확인 (바로 반영됨)
+- [x] 실제 주소 `https://moa-board.moa-board.workers.dev`에서 Aside로 다시 확인
+  - README·wrangler.jsonc·체크리스트·SQL 404 ✅ · 안내 띠 없음 · 비로그인 대시보드 → 로그인 · 없는 보드 안내 · 손님에게 "내 보드"·지우기 버튼 없음 ✅
+  - 두 탭 "실시간" · 다른 탭에 카드가 1~2초 안에 나타남 (3번 모두 통과, 미리 보기 때 한 번 늦었던 일은 다시 안 생김) ✅ · 새로고침해도 카드 남음 ✅ · 콘솔 오류 없음
+  - 시험 보드·시험 계정(Claude가 SQL로 만든 것) 지움 → 보드 0 · 카드 0 · 파일 0 · 계정 1(사용자)
 - [ ] 문제가 생기면 되돌리기: `cf workers deployments create` 로 **1단계 버전 `c3654d6d-57ba-4af4-9524-9e61258c2a63`** 에 100% (cf 문서에 rollback 전용 명령은 없음)
 
 ---
