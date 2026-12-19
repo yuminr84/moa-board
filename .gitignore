@@ -5,3 +5,5 @@ node_modules/
 .dev.vars
 .env
 .DS_Store
+# cf가 내 컴퓨터에서 만드는 빌드 결과·임시 파일
+.cloudflare/

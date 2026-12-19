@@ -214,9 +214,21 @@ SQL 파일: `supabase/migrations/20261219062532_card_images_storage.sql` (2026-1
 - [x] **[사용자]** 이메일 인증을 켤지 결정 → **켜 둠** (2026-12-19 결정). 가입 후 메일의 링크를 누르면 대시보드로 들어옴
 - [ ] _(추가, 확인 필요)_ Supabase 기본 메일 발송은 발송량이 적고, 조직 팀원이 아닌 주소로는 메일이 가지 않을 수 있음 → 다른 사람도 보드를 만들게 하려면 직접 SMTP 메일 서버를 연결하거나 메일 확인을 끄기 (카드 붙이기는 가입이 필요 없어서 영향 없음)
 
-### 2-7. 다시 올리기
+### 2-7. 다시 올리기 — Cloudflare `cf` CLI로 (2026-12-19 사용자 선택)
 
-- [ ] 커밋 → `git push` → `wrangler deploy`
+배포 도구를 1단계의 `wrangler`에서 Cloudflare의 새 공식 CLI `cf`로 바꿈. 실제 주소에 올리기 전에 **미리 보기 주소로 먼저 올려 확인**한다.
+cf는 `wrangler.jsonc`를 읽지 않으므로 `cf … ./public`처럼 사이트 폴더를 지정해 "정적 파일만 있는 Worker"로 올린다.
+
+- [x] 커밋 → `git push` (2-5 코드는 이미 GitHub에 있음)
+- [x] `cf` 1.2.0 설치 (`npm install -g cf`, 구성 요소 workerd 설치 허용)
+- [x] 로그인 없이 배포 미리 보기: `cf workers versions create ./public --dry-run` → 사이트 파일 6개만 담김, Worker 이름 `moa-board`(1단계와 같은 Worker), README·체크리스트·SQL은 안 담김
+- [x] _(추가)_ `.gitignore`에 cf 빌드 폴더 `.cloudflare/` 추가
+- [ ] **[사용자]** cf 로그인: `cf auth login` → 브라우저에서 Cloudflare 접근 승인 (cf는 wrangler 로그인을 쓰지 않음) → `cf auth whoami`로 확인
+- [ ] 새 버전을 미리 보기 주소로 올리기: `cf workers versions create ./public --preview-alias supabase --message "Supabase 저장으로 변경"` (실제 주소는 그대로)
+- [ ] 미리 보기 주소에서 Aside로 확인: 손님 흐름 · 카드 · 실시간 (미리 보기 주소는 Supabase 허용 목록에 없어 가입 메일 링크는 시험 안 함)
+- [ ] 실제 주소에 올리기: `cf workers deployments create` 로 새 버전에 100%
+- [ ] 실제 주소 `https://moa-board.moa-board.workers.dev`에서 Aside로 다시 확인
+- [ ] 문제가 생기면 되돌리기: `cf workers deployments create` 로 **1단계 버전 `c3654d6d-57ba-4af4-9524-9e61258c2a63`** 에 100% (cf 문서에 rollback 전용 명령은 없음)
 
 ---
 
