@@ -223,9 +223,15 @@ cf는 `wrangler.jsonc`를 읽지 않으므로 `cf … ./public`처럼 사이트 
 - [x] `cf` 1.2.0 설치 (`npm install -g cf`, 구성 요소 workerd 설치 허용)
 - [x] 로그인 없이 배포 미리 보기: `cf workers versions create ./public --dry-run` → 사이트 파일 6개만 담김, Worker 이름 `moa-board`(1단계와 같은 Worker), README·체크리스트·SQL은 안 담김
 - [x] _(추가)_ `.gitignore`에 cf 빌드 폴더 `.cloudflare/` 추가
-- [ ] **[사용자]** cf 로그인: `cf auth login` → 브라우저에서 Cloudflare 접근 승인 (cf는 wrangler 로그인을 쓰지 않음) → `cf auth whoami`로 확인
-- [ ] 새 버전을 미리 보기 주소로 올리기: `cf workers versions create ./public --preview-alias supabase --message "Supabase 저장으로 변경"` (실제 주소는 그대로)
-- [ ] 미리 보기 주소에서 Aside로 확인: 손님 흐름 · 카드 · 실시간 (미리 보기 주소는 Supabase 허용 목록에 없어 가입 메일 링크는 시험 안 함)
+- [x] **[사용자]** cf 로그인: `cf auth login` → 브라우저에서 Cloudflare 접근 승인 (cf는 wrangler 로그인을 쓰지 않음) → `cf auth whoami`로 확인 — wrangler와 같은 계정 `Jangyumin@gmail.com's Account` (2026-12-19, 로그인 토큰은 오늘 17:13까지라 다음에 또 쓰면 다시 로그인)
+- [x] 새 버전을 미리 보기 주소로 올리기: `cf workers versions create ./public --preview-alias supabase --message "Supabase 저장으로 변경" --tag v2-supabase` → 버전 **`d95f2d2e-5c71-49a1-94ec-2a8e4d643170`**, 미리 보기 주소 `https://supabase-moa-board.moa-board.workers.dev`
+  - 실제 주소는 그대로인 것 확인 (아직 예전 localStorage 코드)
+- [x] 미리 보기 주소에서 Aside로 확인: 손님 흐름 · 카드 · 실시간 (미리 보기 주소는 Supabase 허용 목록에 없어 가입 메일 링크는 시험 안 함)
+  - README·wrangler.jsonc·체크리스트·SQL 404 ✅ · `/board.html?id=…` → `/board?id=…` (주소 뒤 정보 유지) ✅
+  - 안내 띠 없음 · 비로그인 대시보드 → 로그인 화면 · 없는 보드 안내 · 손님에게 "내 보드" 안 보임 ✅
+  - 두 탭 "실시간" · 한 탭에서 붙인 카드가 다른 탭에 **1~2초 안에** 나타남 (3번 반복) ✅ · 콘솔 오류 없음
+  - ⚠️ 처음 한 번은 다른 탭에 10초 안에 안 나타남 (카드는 DB에 저장됨). 다시 한 3번은 모두 통과 → 실제 주소에서 한 번 더 지켜보기
+  - 시험 보드·시험 계정(Claude가 SQL로 만든 것) 지움
 - [ ] 실제 주소에 올리기: `cf workers deployments create` 로 새 버전에 100%
 - [ ] 실제 주소 `https://moa-board.moa-board.workers.dev`에서 Aside로 다시 확인
 - [ ] 문제가 생기면 되돌리기: `cf workers deployments create` 로 **1단계 버전 `c3654d6d-57ba-4af4-9524-9e61258c2a63`** 에 100% (cf 문서에 rollback 전용 명령은 없음)
