@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers 설정: public/ 폴더의 정적 파일만 올린다
+  "name": "moa-board",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

@@ -1,0 +1,169 @@
+# 모아보드 배포 체크리스트
+
+목표: 다른 사람이 **링크 하나로 같은 보드를 열고, 카드를 붙이면 모두의 화면에 보이게** 하는 것.
+
+## 이 문서 읽는 법
+
+- `- [x]` 끝난 일, `- [ ]` 남은 일
+- **[사용자]** 가 붙은 일은 **직접 해야 하는 일**입니다 (로그인·승인·비밀번호·휴대폰 확인처럼 Claude가 대신할 수 없는 일). 할 일과 화면 위치를 같이 적어 둡니다.
+- 표시가 없는 일은 Claude가 합니다. 브라우저 작업은 Aside로 합니다.
+
+## 먼저 알아 둘 것
+
+지금 모아보드는 계정·보드·카드를 전부 **각자의 브라우저(localStorage)** 에 저장합니다 (`app.js`의 `readList` / `writeList`).
+그래서 웹에 올리기만 하면 이렇게 됩니다.
+
+- 링크는 열린다 → 화면은 보인다
+- 하지만 내가 만든 보드를 친구가 열면 **"보드 없음"** 이 나오고, 친구가 붙인 카드는 **친구 브라우저에만** 저장된다
+
+## 사용하는 도구 (수업과 같은 구성)
+
+| 역할 | 도구 | 누가 |
+|---|---|---|
+| 코드 보관 | GitHub (`yuminr84/moa-board`) | Claude가 커밋하고 `git push` |
+| 사이트 배포 | Cloudflare Workers (정적 파일) | Claude가 `wrangler deploy` |
+| 데이터 · 로그인 · 사진 | Supabase | 프로젝트 생성은 사용자, 설정·코드는 Claude |
+
+| 단계 | 하는 일 | 결과 |
+|---|---|---|
+| 0단계 | 내 Mac 준비 (프로그램 설치, 로그인) | 배포 명령을 쓸 수 있음 |
+| 1단계 | Cloudflare Workers에 사이트 올리기 | 누구나 링크로 열 수 있음 (데이터는 여전히 각자) |
+| 2단계 | 데이터를 Supabase로 옮기기 | 같은 보드·카드를 모두가 함께 봄 |
+| 3단계 | 최종 확인 | 두 기기에서 같이 쓰는 것 확인 |
+
+---
+
+## 0단계 — 내 Mac 준비
+
+- [x] Git 2.54.0, Node.js v24.20.0 / npm 11.19.0, Homebrew 확인
+- [x] GitHub CLI(`gh`) 2.108.0 설치 (`brew install gh`)
+- [x] Wrangler 4.176.0 설치 (`npm install -g wrangler`, 구성 요소 esbuild·workerd 설치 허용)
+- [x] Git 이름 `Yumin Jang`, 이메일 GitHub 공개용 주소(`…@users.noreply.github.com`) 설정
+- [x] **[사용자]** GitHub 로그인 (`gh auth login`) → `yuminr84`
+- [x] `gh auth setup-git`으로 git push가 GitHub 로그인을 쓰도록 연결, 레포 push 권한 확인
+- [x] **[사용자]** Cloudflare 로그인 (`wrangler login`) → `Jangyumin@gmail.com's Account`
+- [x] Aside에서 GitHub · Cloudflare · Supabase · Clarity · Search Console 로그인 확인
+
+---
+
+## 1단계 — Cloudflare Workers로 올리기
+
+빌드가 필요 없는 HTML·CSS·JS라서 설정 파일 하나만 더 만들면 됩니다.
+
+### 1-1. 폴더 정리
+
+지금은 레포 맨 위에 사이트 파일과 문서(`README.md`, 이 체크리스트)가 섞여 있습니다. 그대로 올리면 문서도 웹에서 열리므로, 사이트 파일만 따로 모읍니다.
+
+- [x] `public/` 폴더를 만들고 사이트 파일 6개를 옮긴다: `index.html`, `login.html`, `dashboard.html`, `board.html`, `app.js`, `style.css` (페이지끼리 상대 주소로 연결돼 있어 코드 수정은 필요 없었음)
+- [x] `README.md`, `DEPLOY_CHECKLIST.md`는 레포 맨 위에 그대로 둔다
+- [x] README를 새 폴더 구조와 배포 방법에 맞게 고친다
+
+### 1-2. 설정 파일 만들기와 미리 보기
+
+- [x] 레포 맨 위에 `wrangler.jsonc` 파일을 만든다 (Worker 이름 `moa-board`, 사이트 폴더 `./public`)
+- [x] _(추가)_ `.gitignore` 만들기: Wrangler 임시 폴더 `.wrangler/`와 비밀 값 파일(`.dev.vars`, `.env`)이 GitHub에 올라가지 않게
+- [x] `wrangler dev`로 내 컴퓨터에서 미리 보기 (`http://127.0.0.1:8787`) → Aside에서 첫 화면·로그인 화면, 글꼴까지 예전과 같음
+- [x] _(추가)_ 미리 보기에서 확인: `README.md`·`wrangler.jsonc`·체크리스트는 404(안 열림), `board.html?id=x`는 `/board?id=x`로 바뀌고 `?id=`는 유지됨
+
+### 1-3. GitHub에 올리기
+
+- [x] 바뀐 파일을 커밋한다
+- [x] `git push`로 GitHub `main`에 올린다
+
+### 1-4. Cloudflare에 배포
+
+- [ ] `wrangler deploy`로 배포한다
+- [ ] 배포 주소(`https://moa-board.<계정>.workers.dev`)를 이 문서에 적는다 → **배포 주소:** _(배포 후 기록)_
+
+### 1-5. 확인 (Aside)
+
+- [ ] 배포 주소가 열리는지 확인
+- [ ] `배포 주소/README.md`, `배포 주소/wrangler.jsonc`가 **열리지 않는지** 확인
+- [ ] `index.html` → `login.html` → `dashboard.html` → `board.html?id=...` 순서로 눌러 보며 깨진 링크나 화면이 없는지 확인
+- [ ] 대시보드의 「링크 복사」 링크로 같은 보드가 열리는지 확인 (Workers가 `board.html`을 `/board`로 바꿔도 `?id=`가 유지되는지)
+- [ ] **[사용자]** 휴대폰에서 배포 주소를 열어 화면이 깨지지 않는지 확인 (카메라로 찍을 수 있게 주소를 알려 드림)
+
+> 여기까지 하면 "링크로 열리는 앱"은 됩니다. **같이 쓰는 앱**은 2단계가 끝나야 됩니다.
+
+---
+
+## 2단계 — Supabase로 데이터 공유하기
+
+Supabase는 DB · 로그인 · 사진 저장 · 실시간 알림을 한 번에 주고, 프런트엔드 JS에서 바로 부를 수 있어서 지금 구조(서버 코드 없는 정적 사이트)를 그대로 유지할 수 있습니다. 무료 플랜으로 시작할 수 있습니다.
+
+### 2-1. 프로젝트 만들기
+
+- [ ] **[사용자]** 어느 조직에 만들지 결정: 지금 계정에 보이는 조직은 "JUNGYEONGJIN916's Org"(다른 사람 조직일 수 있음) 하나뿐 → 내 조직을 새로 만들지, 이 조직을 쓸지
+- [ ] **[사용자]** 새 프로젝트 생성 (이름 `moa-board`, 지역 `Northeast Asia (Seoul)`) — **DB 비밀번호는 직접 정하고 직접 보관**
+- [ ] Project URL과 공개용 키(anon / publishable key)를 확인해 코드에 넣을 준비
+- [ ] ⚠️ **service_role / secret key는 절대 코드에 넣지 않는다** (모든 권한을 가진 키)
+
+### 2-2. 테이블 만들기 (SQL Editor)
+
+지금 `app.js`의 데이터 모양을 그대로 옮깁니다.
+
+- [ ] `boards` 테이블: `id uuid`, `owner uuid` (→ `auth.users.id`), `title text`, `description text`, `created_at timestamptz`
+- [ ] `cards` 테이블: `id uuid`, `board_id uuid` (→ `boards.id`, on delete cascade), `author_name text`, `content text`, `color text`, `image_url text`, `created_at timestamptz`
+- [ ] `users` 테이블은 만들지 않는다 → Supabase Auth가 대신한다 (직접 만든 비밀번호 해시 코드 삭제)
+
+### 2-3. 권한 규칙 (RLS) — 가장 중요
+
+공개용 키는 웹페이지에 그대로 보이므로, **누가 무엇을 할 수 있는지는 DB 규칙으로 막아야** 합니다.
+
+- [ ] 두 테이블 모두 **Row Level Security 켜기**
+- [ ] `boards` 읽기: 누구나 (링크를 받은 사람이 보드를 봐야 하므로)
+- [ ] `boards` 만들기·수정·삭제: `owner = auth.uid()` 인 로그인 사용자만
+- [ ] `cards` 읽기: 누구나
+- [ ] `cards` 만들기: 누구나 (가입 없이 붙이기) — 글자 수 제한 체크 추가
+- [ ] `cards` 삭제: 그 보드의 주인만 (`board_id`의 `owner = auth.uid()`)
+- [ ] 로그인 안 한 상태에서 남의 카드 삭제가 **실패하는지** 확인
+
+### 2-4. 사진 저장 (Storage)
+
+지금은 사진을 카드 안에 통째로(data URL) 넣고 있어서 DB가 금방 커집니다.
+
+- [ ] Storage 버킷 `card-images` 생성 (public 읽기)
+- [ ] 업로드 규칙: 이미지 파일만, 크기 제한(예: 2MB)
+- [ ] 카드에는 사진 대신 `image_url`만 저장
+
+### 2-5. 코드 바꾸기
+
+`app.js`에 저장 함수가 한곳에 모여 있어서, **함수 이름은 그대로 두고 속만 바꾸면** 페이지 HTML은 거의 안 건드려도 됩니다.
+
+- [ ] 모든 HTML에서 `app.js` 앞에 Supabase JS 라이브러리 추가
+- [ ] `app.js` 맨 위에서 Project URL + 공개용 키로 클라이언트 생성
+- [ ] `signUp` / `signIn` / `signOut` / `currentUser` → Supabase Auth 호출로 교체
+- [ ] `createBoard` / `getBoard` / `listMyBoards` → `boards` 테이블 조회·추가로 교체
+- [ ] `listCards` / `addCard` / `deleteCard` → `cards` 테이블로 교체 (사진은 Storage 업로드 후 URL 저장)
+- [ ] 이 함수들이 비동기(`async`)로 바뀌므로, 부르는 곳에 `await` 추가
+- [ ] `board.html`의 "다른 탭에서 붙인 카드 바로 보이기"(현재 `storage` 이벤트) → **Supabase Realtime 구독**으로 교체 → 다른 기기에서도 바로 보임
+- [ ] `showSetupNotice()`의 "이 브라우저에만 저장됩니다" 안내 문구 삭제
+- [ ] README의 「알아 둘 한계」 갱신
+
+### 2-6. 로그인 설정
+
+- [ ] Supabase → Authentication → URL Configuration
+  - [ ] Site URL: 배포 주소
+  - [ ] Redirect URLs에 배포 주소와 `http://localhost:8787` 추가 (로컬 테스트용)
+- [ ] **[사용자]** 이메일 인증을 켤지 결정 (켜면 가입 후 메일 확인 필요, 무료 플랜은 발송량 제한 있음)
+
+### 2-7. 다시 올리기
+
+- [ ] 커밋 → `git push` → `wrangler deploy`
+
+---
+
+## 3단계 — 최종 확인
+
+- [ ] 로컬(`wrangler dev`)에서 2단계 기능 전부 동작
+- [ ] **[사용자]** **두 기기로 테스트**: Mac에서 보드 만들기 → 링크를 휴대폰으로 보내기 → 휴대폰에서 가입 없이 카드 붙이기 → Mac 화면에 새로고침 없이 나타나는지
+- [ ] 보드 주인이 아닌 사람이 카드를 지울 수 없는지
+- [ ] 사진 카드 붙이기 / 큰 사진은 거절되는지
+- [ ] 코드에 service_role key·비밀번호가 없는지 (`git grep -i service_role`)
+
+## 운영하면서
+
+- [ ] Supabase 무료 프로젝트는 **일정 기간 사용이 없으면 일시 정지**됨 → 수업·행사 전에 한 번 열어 두기
+- [ ] Supabase 대시보드에서 DB·Storage 사용량 가끔 확인
+- [ ] 누구나 카드를 붙일 수 있으므로, 장난 글이 많아지면 보드 주인 삭제 기능으로 정리하거나 "카드 붙이기 잠금" 기능 고려
+- [ ] (선택) **[사용자]** Cloudflare 대시보드에서 GitHub 레포를 연결하면 `git push`만 해도 자동 배포됨 (지금은 Claude가 `wrangler deploy`로 직접 배포)
