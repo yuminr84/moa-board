@@ -299,7 +299,8 @@ Clarity: 방문자가 어디를 누르고 어디까지 스크롤하는지(히트
   - ⚠️ **Aside는 Clarity 본 스크립트(`scripts.clarity.ms`)를 막음** (추적 차단) → Aside로 연 방문은 Clarity에 기록되지 않음. 본 스크립트는 바깥에서 정상(200)이라 일반 Chrome·Safari·휴대폰 방문은 기록될 것
   - 참고: Cloudflare가 저절로 넣는 방문 통계(`static.cloudflareinsights.com/beacon`)도 페이지에 있음
 - [ ] **[사용자]** 일반 브라우저(Safari·휴대폰)로 `moa.jangyumin.org`를 열어 몇 번 누르고 스크롤하기 → Clarity가 "설치 완료"로 바뀌는지 보기 (지금은 "Almost there!")
-- [ ] Clarity 대시보드에 데이터가 들어오는지 확인 — 몇 시간 걸릴 수 있음
+- [x] _(추가)_ 데이터 전송 확인 (2026-12-19): 추적을 막지 않는 앱 내장 브라우저로 `moa.jangyumin.org`를 열어 스크롤 → `scripts.clarity.ms` 본 스크립트 불러옴, `a.clarity.ms/collect` 4번 전송(204), 쿠키 `_clck`·`_clsk` 생김 → **코드는 정상 동작**
+- [ ] Clarity 대시보드에 데이터가 들어오는지 확인 — 전송 직후에도 아직 "Almost there!" (첫 데이터가 보이기까지 최대 2시간쯤 걸릴 수 있음)
 - [x] **[사용자]** 정하기: 가입 안내 옆에 「방문 분석 도구(Microsoft Clarity) 사용」 안내를 더할지 → **지금은 안 함** (2026-12-19 사용자 결정)
 - [ ] _(나중에)_ 안내 문구 넣기 — Clarity 이용 약관은 사이트에 개인정보 안내를 두도록 요구하므로, 친구 말고 더 많은 사람에게 공개하기 전에는 넣기
 
