@@ -162,8 +162,9 @@ async function deleteCard(card) {
   if (count === 0) throw new Error("보드 주인만 지울 수 있습니다");
   const path = photoPath(card.image_url);
   if (path) {
-    const { error: photoError } = await db.storage.from(PHOTO_BUCKET).remove([path]);
-    if (photoError) console.warn("사진 파일을 지우지 못했습니다", photoError);
+    // remove()는 권한이 없으면 오류 대신 빈 목록을 돌려주므로, 지운 파일 수도 확인한다
+    const { data: removed, error: photoError } = await db.storage.from(PHOTO_BUCKET).remove([path]);
+    if (photoError || !removed?.length) console.warn("사진 파일을 지우지 못했습니다", path, photoError);
   }
 }
 
