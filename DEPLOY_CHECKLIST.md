@@ -106,12 +106,17 @@ Supabase는 DB · 로그인 · 사진 저장 · 실시간 알림을 한 번에 �
 
 ### 2-1. 프로젝트 만들기
 
-- [ ] **[사용자]** 어느 조직에 만들지 결정
-  - 2026-12-19 Claude 재확인: Supabase 커넥터 → `yumin's Org`(프로젝트 0개)만 보임 / Aside 브라우저 대시보드 → `JUNGYEONGJIN916's Org`(프로젝트 2개)만 보임
-  - 두 곳에 서로 다른 조직이 보임 → **Supabase 계정이 두 개이거나, 커넥터 승인 때 `yumin's Org`만 허용했을 수 있음**
-  - Claude는 커넥터로 연결된 조직에만 프로젝트를 만들 수 있으므로, 커넥터 쪽 `yumin's Org`에 만드는 것을 추천
-- [ ] **[사용자]** 새 프로젝트 생성 (이름 `moa-board`, 지역 `Northeast Asia (Seoul)`) — **DB 비밀번호는 직접 정하고 직접 보관**
-- [ ] Project URL과 공개용 키(anon / publishable key)를 확인해 코드에 넣을 준비
+- [x] **[사용자]** 어느 조직에 만들지 결정 → **`yumin's Org`** (2026-12-19 결정)
+  - 참고: Supabase 커넥터 → `yumin's Org`만 보임 / Aside 브라우저 대시보드 → `JUNGYEONGJIN916's Org`만 보임 → Supabase 계정이 두 개이거나, 커넥터 승인 때 `yumin's Org`만 허용했을 수 있음
+- [x] 새 프로젝트 생성: Supabase 커넥터로 만듦 (비용 확인 결과 **$0/월**, 무료)
+  - 이름 `moa-board`, 지역 `ap-northeast-2` (서울), Postgres 17, 상태 `ACTIVE_HEALTHY`
+  - 프로젝트 ID: `aqkagcwtfgpnxcswkmxc`
+  - DB 비밀번호는 커넥터가 만들 때 Supabase가 자동으로 정함 (Claude도 모름). 앱은 비밀번호 없이 공개용 키로 접속하므로 필요 없음. 나중에 DB에 직접 접속할 일이 생기면 대시보드 → Project Settings → Database에서 새로 정하면 됨
+- [x] Project URL과 공개용 키 확인 → 2-5에서 코드에 넣음
+  - Project URL: `https://aqkagcwtfgpnxcswkmxc.supabase.co`
+  - 공개용 키: `default` publishable key (`sb_publishable_…`) 사용 예정 — 웹페이지에 보여도 되는 키
+- [x] 새 프로젝트에 테이블 없음 확인 (빈 상태에서 시작)
+- [ ] **[사용자]** _(추가)_ Aside 브라우저로 이 프로젝트 대시보드를 보려면, `yumin's Org`가 보이는 Supabase 계정으로 로그인해야 함 (지금 Aside에 로그인된 계정에는 이 조직이 안 보임)
 - [ ] ⚠️ **service_role / secret key는 절대 코드에 넣지 않는다** (모든 권한을 가진 키)
 
 ### 2-2. 테이블 만들기 (SQL Editor)
