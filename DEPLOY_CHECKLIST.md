@@ -120,13 +120,18 @@ Supabase는 DB · 로그인 · 사진 저장 · 실시간 알림을 한 번에 �
   - 2026-12-19 Claude 확인: Aside 대시보드에 `yumin's Org`(Free Plan · 프로젝트 1개)가 보이고, `moa-board` 프로젝트 페이지가 열림 → 커넥터와 브라우저가 같은 계정
 - [ ] ⚠️ **service_role / secret key는 절대 코드에 넣지 않는다** (모든 권한을 가진 키)
 
-### 2-2. 테이블 만들기 (SQL Editor)
+### 2-2. 테이블 만들기 (Supabase 커넥터 `apply_migration`)
 
-지금 `app.js`의 데이터 모양을 그대로 옮깁니다.
+지금 `app.js`의 데이터 모양을 그대로 옮깁니다. SQL 파일: `supabase/migrations/20261219061643_create_boards_cards.sql`
 
-- [ ] `boards` 테이블: `id uuid`, `owner uuid` (→ `auth.users.id`), `title text`, `description text`, `created_at timestamptz`
-- [ ] `cards` 테이블: `id uuid`, `board_id uuid` (→ `boards.id`, on delete cascade), `author_name text`, `content text`, `color text`, `image_url text`, `created_at timestamptz`
-- [ ] `users` 테이블은 만들지 않는다 → Supabase Auth가 대신한다 (직접 만든 비밀번호 해시 코드 삭제)
+- [x] `boards` 테이블: `id uuid`, `owner uuid` (→ `auth.users.id`, 로그인한 사람으로 자동), `title text` (1~60자), `description text` (200자까지), `created_at timestamptz`
+- [x] `cards` 테이블: `id uuid`, `board_id uuid` (→ `boards.id`, on delete cascade), `author_name text` (1~20자), `content text` (1~1000자), `color text` (앱의 6가지 색만), `image_url text`, `created_at timestamptz`
+- [x] `users` 테이블은 만들지 않는다 → Supabase Auth가 대신한다 (직접 만든 비밀번호 해시 코드는 2-5에서 삭제)
+- [x] _(추가)_ 글자 수·색 제한을 DB에도 넣음 → 화면을 거치지 않고 보내도 DB가 막음
+- [x] _(추가)_ 조회용 색인 2개: 내 보드 최신순, 보드별 카드 최신순
+- [x] _(추가)_ 두 테이블 모두 RLS 켬 (규칙이 없어서 2-3 전까지는 아무도 읽고 쓸 수 없음)
+- [x] 실행 확인 (2026-12-19): 마이그레이션 `create_boards_cards` 기록됨, 테이블 2개·색인 4개·RLS 켜짐, Aside Table Editor에 `boards`·`cards` 보임
+  - Supabase 보안 점검: "RLS는 켜졌는데 규칙이 없음"(INFO) 2건 → 2-3에서 규칙을 만들면 사라짐
 
 ### 2-3. 권한 규칙 (RLS) — 가장 중요
 
