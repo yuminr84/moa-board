@@ -195,12 +195,13 @@ SQL 파일: `supabase/migrations/20261219062532_card_images_storage.sql` (2026-1
 
 ### 2-6. 로그인 설정
 
-2026-12-19 Claude가 Aside로 읽은 지금 설정: Site URL `http://localhost:3000`(기본값), Redirect URLs 없음, **Confirm email 켜짐**, 최소 비밀번호 6자
+2026-12-19 Claude가 Aside로 읽은 처음 설정: Site URL `http://localhost:3000`(기본값), Redirect URLs 없음, Confirm email 켜짐, 최소 비밀번호 6자
 
-- [ ] Supabase → Authentication → URL Configuration
-  - [ ] Site URL: 배포 주소 `https://moa-board.moa-board.workers.dev`
-  - [ ] Redirect URLs에 `https://moa-board.moa-board.workers.dev/**` 와 `http://127.0.0.1:8787/**` 추가 (로컬 테스트용)
-- [ ] **[사용자]** 이메일 인증을 켤지 결정 (지금 켜져 있음. 켜 두면 가입 후 메일의 링크를 눌러야 로그인됨, 무료 플랜은 메일 발송량이 적음)
+- [x] Supabase → Authentication → URL Configuration (Aside로 바꾸고 다시 읽어 확인)
+  - [x] Site URL: 배포 주소 `https://moa-board.moa-board.workers.dev` ("Successfully updated site URL")
+  - [x] Redirect URLs에 `https://moa-board.moa-board.workers.dev/**` 와 `http://127.0.0.1:8787/**` 추가 (Total URLs: 2)
+- [x] **[사용자]** 이메일 인증을 켤지 결정 → **켜 둠** (2026-12-19 결정). 가입 후 메일의 링크를 누르면 대시보드로 들어옴
+- [ ] _(추가, 확인 필요)_ Supabase 기본 메일 발송은 발송량이 적고, 조직 팀원이 아닌 주소로는 메일이 가지 않을 수 있음 → 다른 사람도 보드를 만들게 하려면 직접 SMTP 메일 서버를 연결하거나 메일 확인을 끄기 (카드 붙이기는 가입이 필요 없어서 영향 없음)
 
 ### 2-7. 다시 올리기
 
