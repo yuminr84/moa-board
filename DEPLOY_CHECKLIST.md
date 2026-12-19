@@ -304,6 +304,18 @@ Clarity: 방문자가 어디를 누르고 어디까지 스크롤하는지(히트
 - [x] **[사용자]** 정하기: 가입 안내 옆에 「방문 분석 도구(Microsoft Clarity) 사용」 안내를 더할지 → **지금은 안 함** (2026-12-19 사용자 결정)
 - [ ] _(나중에)_ 안내 문구 넣기 — Clarity 이용 약관은 사이트에 개인정보 안내를 두도록 요구하므로, 친구 말고 더 많은 사람에게 공개하기 전에는 넣기
 
+## 12단계 — Google Search Console 등록 (`https://moa.jangyumin.org/`)
+
+- [x] **[사용자]** 등록할 Google 계정 정하기 → Aside의 Search Console에 로그인된 **`jangyumin@gmail.com`** (Cloudflare와 같은 계정)
+- [x] _(추가)_ 받은 계획의 주소 `moa5.wisgraph.com`은 내 Cloudflare 계정에 없는 다른 사람 주소(소유권 확인 불가) → **사용자 결정으로 내 주소 `moa.jangyumin.org`로 바꿈**
+- [x] 등록 방식 비교(도메인 `jangyumin.org` 전체 + DNS 확인 / URL 접두어 + 여러 확인 방법) → **사용자 선택: URL 접두어** `https://moa.jangyumin.org/`
+- [x] Aside로 Search Console → 웹사이트 추가 → URL 접두어 → 소유권 확인 화면 (확인은 아직 안 누름)
+- [x] 확인 방법: **HTML 태그** — `public/index.html` `<head>`에 `<meta name="google-site-verification" content="DoL4lhoHLUR7DgoQkXrTt2zVNfdF4FN0TQ9ay2sJg_0" />` 넣음 (커밋 `99975d8`). 지우면 확인이 풀림
+- [x] cf로 미리 보기 `https://gsc-moa-board.moa-board.workers.dev` (버전 `6f143b0d-03e0-4772-9ffa-f68423c23108`)에 태그 있음, 화면 200
+- [ ] **[사용자]** 승인 후 실제 주소 배포 (Google은 실제 주소 첫 화면에서 태그를 찾음)
+- [ ] Aside로 Search Console 「확인」 누르기 → "소유권 확인됨"
+- [ ] _(확인 뒤, 선택)_ 사이트맵 제출 · URL 검사로 첫 화면 색인 요청
+
 ## 운영하면서
 
 - [ ] Supabase 무료 프로젝트는 **일정 기간 사용이 없으면 일시 정지**됨 → 수업·행사 전에 한 번 열어 두기
