@@ -106,7 +106,10 @@ Supabase는 DB · 로그인 · 사진 저장 · 실시간 알림을 한 번에 �
 
 ### 2-1. 프로젝트 만들기
 
-- [ ] **[사용자]** 어느 조직에 만들지 결정: 지금 계정에 보이는 조직은 "JUNGYEONGJIN916's Org"(다른 사람 조직일 수 있음) 하나뿐 → 내 조직을 새로 만들지, 이 조직을 쓸지
+- [ ] **[사용자]** 어느 조직에 만들지 결정
+  - 2026-12-19 Claude 재확인: Supabase 커넥터 → `yumin's Org`(프로젝트 0개)만 보임 / Aside 브라우저 대시보드 → `JUNGYEONGJIN916's Org`(프로젝트 2개)만 보임
+  - 두 곳에 서로 다른 조직이 보임 → **Supabase 계정이 두 개이거나, 커넥터 승인 때 `yumin's Org`만 허용했을 수 있음**
+  - Claude는 커넥터로 연결된 조직에만 프로젝트를 만들 수 있으므로, 커넥터 쪽 `yumin's Org`에 만드는 것을 추천
 - [ ] **[사용자]** 새 프로젝트 생성 (이름 `moa-board`, 지역 `Northeast Asia (Seoul)`) — **DB 비밀번호는 직접 정하고 직접 보관**
 - [ ] Project URL과 공개용 키(anon / publishable key)를 확인해 코드에 넣을 준비
 - [ ] ⚠️ **service_role / secret key는 절대 코드에 넣지 않는다** (모든 권한을 가진 키)
