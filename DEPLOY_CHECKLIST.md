@@ -284,6 +284,20 @@ cf는 `wrangler.jsonc`를 읽지 않으므로 `cf … ./public`처럼 사이트 
 - [ ] _(선택)_ 옛 workers.dev 주소를 끄거나 새 주소로 보내기 — 지금은 이미 나눠 준 링크가 깨지지 않게 그대로 둠
 - [ ] _(알아 둘 것)_ 도메인은 1년마다 갱신 (만료 2027-12-19, Cloudflare Registrar)
 
+## 11단계 — Microsoft Clarity 연결 (선택)
+
+Clarity: 방문자가 어디를 누르고 어디까지 스크롤하는지(히트맵·녹화) 보여 주는 무료 분석 도구. 입력 칸 내용 등 민감한 글자는 기본으로 가려짐(Masking).
+
+- [x] Aside로 Clarity 로그인 확인 (`장유민`, 프로젝트 0개)
+- [x] Aside로 새 프로젝트 만들기: 이름 **`moa5`** · Website URL `https://moa.jangyumin.org` · 업종 Careers & Education → 프로젝트 ID `zvf6e81yqo`
+- [x] 추적 코드를 `public/` HTML 네 파일(index·login·dashboard·board)의 `<head>` 끝에 넣음
+  - **실제 주소(`moa.jangyumin.org`, `moa-board.moa-board.workers.dev`)에서만 켜짐** — 내 컴퓨터·미리 보기 주소의 시험 방문이 통계에 섞이지 않게
+  - 내 컴퓨터에서 확인: 네 화면 모두 코드는 있고 Clarity는 꺼져 있음, 화면 정상, 콘솔 오류 없음 · 태그 파일 `clarity.ms/tag/zvf6e81yqo` 200
+- [ ] cf로 미리 보기 주소에 올려 확인 → **[사용자]** 승인 후 실제 주소 배포
+- [ ] 실제 주소에서 Clarity 태그가 불러와지는지 확인 (Aside)
+- [ ] Clarity 대시보드에 데이터가 들어오는지 확인 — 몇 시간 걸릴 수 있음
+- [ ] **[사용자]** 정하기: 가입 안내 옆에 「방문 분석 도구(Microsoft Clarity) 사용」 안내를 더할지 (Clarity 이용 약관은 사이트에 개인정보 안내를 두도록 요구함)
+
 ## 운영하면서
 
 - [ ] Supabase 무료 프로젝트는 **일정 기간 사용이 없으면 일시 정지**됨 → 수업·행사 전에 한 번 열어 두기
