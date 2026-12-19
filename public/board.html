@@ -78,6 +78,19 @@
 
   <dialog id="viewer" class="viewer"></dialog>
 
+  <!-- 지우기 확인 창: 브라우저 기본 confirm()은 카카오톡 같은 앱 안 브라우저에서 막힐 수 있어 직접 그린다 -->
+  <dialog id="confirm-dialog" class="confirm" aria-labelledby="confirm-title">
+    <form method="dialog" class="sheet-body">
+      <h2 id="confirm-title">이 카드를 지울까요?</h2>
+      <p id="confirm-text" class="confirm-text"></p>
+      <p class="confirm-note">지운 카드와 사진은 되돌릴 수 없습니다.</p>
+      <div class="confirm-actions">
+        <button class="btn" value="cancel" autofocus>취소</button>
+        <button id="confirm-ok" class="btn btn-danger" value="ok">지우기</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- Supabase 라이브러리 (버전 고정, integrity로 파일이 바뀌지 않았는지 브라우저가 확인) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
   <script src="app.js"></script>
@@ -209,8 +222,19 @@
       viewer.showModal();
     }
 
+    // 화면 안 확인 창을 열고, "지우기"를 누르면 true, 취소·바깥 누르기·Esc면 false
+    const confirmDialog = document.getElementById("confirm-dialog");
+    function askDelete(card) {
+      const who = card.author_name ? card.author_name + " · " : "";
+      document.getElementById("confirm-text").textContent = who + (card.content || "").slice(0, 60);
+      confirmDialog.returnValue = "";
+      confirmDialog.showModal();
+      return new Promise(resolve =>
+        confirmDialog.addEventListener("close", () => resolve(confirmDialog.returnValue === "ok"), { once: true }));
+    }
+
     async function confirmDelete(card) {
-      if (!confirm("이 카드를 지울까요?")) return;
+      if (!(await askDelete(card))) return;
       try {
         await deleteCard(card);
       } catch (err) {
@@ -305,7 +329,7 @@
     });
     document.querySelector("[data-close]").addEventListener("click", () => formDialog.close());
     // 바깥 어두운 곳을 누르면 닫힌다
-    [formDialog, viewer].forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+    [formDialog, viewer, confirmDialog].forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
     document.getElementById("share").addEventListener("click", () => copyText(location.href));
 
     // ---------- 시작 ----------

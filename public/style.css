@@ -247,6 +247,20 @@ dialog[open] { animation: dialog-in 0.35s var(--spring); }
 }
 @keyframes sheet-in { from { transform: translateY(100%); } }
 
+/* 지우기 확인 창 (휴대폰에서도 가운데 작은 창) */
+.confirm { width: min(380px, 100% - 32px); }
+.confirm h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px; }
+.confirm-text {
+  padding: 12px 14px; border-radius: 12px; background: var(--surface-2); color: var(--ink-2); font-size: 14px; line-height: 1.5;
+  overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.confirm-text:empty { display: none; }
+.confirm-note { margin: 12px 0 20px; font-size: 13px; color: var(--ink-3); }
+.confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.confirm-actions .btn { --h: 48px; border-radius: 14px; font-size: 15px; }
+.btn-danger { background: var(--danger); border-color: transparent; color: #fff; }
+.btn-danger:hover { background: #c1222f; border-color: transparent; }
+
 .viewer { width: min(600px, 100% - 32px); }
 .viewer .card:focus { outline: none; }
 .viewer .card { min-height: 100%; gap: 16px; padding: 22px 22px 26px; border: 0; border-radius: 0; box-shadow: none; }
