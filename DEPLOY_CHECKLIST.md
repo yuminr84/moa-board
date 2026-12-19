@@ -175,22 +175,32 @@ SQL 파일: `supabase/migrations/20261219062532_card_images_storage.sql` (2026-1
 
 `app.js`에 저장 함수가 한곳에 모여 있어서, **함수 이름은 그대로 두고 속만 바꾸면** 페이지 HTML은 거의 안 건드려도 됩니다.
 
-- [ ] 모든 HTML에서 `app.js` 앞에 Supabase JS 라이브러리 추가
-- [ ] `app.js` 맨 위에서 Project URL + 공개용 키로 클라이언트 생성
-- [ ] `signUp` / `signIn` / `signOut` / `currentUser` → Supabase Auth 호출로 교체
-- [ ] `createBoard` / `getBoard` / `listMyBoards` → `boards` 테이블 조회·추가로 교체
-- [ ] `listCards` / `addCard` / `deleteCard` → `cards` 테이블로 교체 (사진은 Storage 업로드 후 URL 저장)
-- [ ] 이 함수들이 비동기(`async`)로 바뀌므로, 부르는 곳에 `await` 추가
-- [ ] `board.html`의 "다른 탭에서 붙인 카드 바로 보이기"(현재 `storage` 이벤트) → **Supabase Realtime 구독**으로 교체 → 다른 기기에서도 바로 보임
-- [ ] `showSetupNotice()`의 "이 브라우저에만 저장됩니다" 안내 문구 삭제
-- [ ] README의 「알아 둘 한계」 갱신
+- [x] 모든 HTML에서 `app.js` 앞에 Supabase JS 라이브러리 추가 (`@supabase/supabase-js@2.120.1` 버전 고정 + integrity 검사값)
+- [x] `app.js` 맨 위에서 Project URL + 공개용 키(publishable key)로 클라이언트 생성 — secret / service_role 키는 넣지 않음
+- [x] `signUp` / `signIn` / `signOut` / `currentUser` → Supabase Auth 호출로 교체 (직접 만든 비밀번호 해시 코드 삭제). 메일 확인을 켠 경우 "확인 메일을 보냈습니다" 안내
+- [x] `createBoard` / `getBoard` / `listMyBoards` → `boards` 테이블 조회·추가로 교체 (카드 수는 DB에서 함께 셈)
+- [x] `listCards` / `addCard` / `deleteCard` → `cards` 테이블로 교체
+- [x] 카드에는 사진 대신 `image_url`만 저장 (2-4에서 넘어온 일): 사진은 Blob으로 줄여 `card-images/<보드 id>/<무작위 이름>.jpg`에 올림
+- [x] 사진은 매번 새 이름으로 올리기 (2-4에서 넘어온 일)
+- [x] 카드를 지울 때 사진 파일도 같이 지우기 (2-4에서 넘어온 일)
+- [x] 이 함수들이 비동기(`async`)로 바뀌므로, 부르는 곳에 `await` 추가 (login · dashboard · board)
+- [x] `board.html`의 "다른 탭에서 붙인 카드 바로 보이기"(`storage` 이벤트) → **Supabase Realtime 구독**으로 교체, 연결 상태를 "실시간 / 다시 연결하는 중… / 연결 끊김"으로 표시, 다시 연결되면 놓친 카드 맞추기
+- [x] `showSetupNotice()`의 "이 브라우저에만 저장됩니다" 안내 문구 삭제
+- [x] README의 「알아 둘 한계」 갱신
+- [x] _(추가)_ 오류 메시지를 한국어로 바꾸기 (권한 없음, 글자 수, 사진 크기·형식, 인터넷 연결)
+- [x] 손님(로그인 안 함) 흐름 시험 — 내 컴퓨터 미리 보기 + Aside, 시험 보드는 DB에 잠깐 만들었다 지움 (시험 후 보드·카드·계정·파일 모두 0)
+  - 안내 띠 사라짐 · 비로그인 대시보드 → 로그인 화면 · 없는 보드 → "보드를 찾을 수 없습니다"
+  - 두 탭 모두 "실시간" 표시 · 탭 A에서 카드 붙이기 → **탭 B에 새로고침 없이 나타남** · 새로고침해도 남음(DB 저장) · 손님 화면에 지우기 버튼 없음 · 콘솔 오류 없음
+- [ ] **[사용자]** 로그인이 필요한 흐름 시험: 가입 → 보드 만들기 → 사진 카드 붙이기 → 카드 지우기(사진 파일도 지워지는지) — 2-6 설정 뒤에 진행 (Claude는 비밀번호를 대신 넣지 않음)
 
 ### 2-6. 로그인 설정
 
+2026-12-19 Claude가 Aside로 읽은 지금 설정: Site URL `http://localhost:3000`(기본값), Redirect URLs 없음, **Confirm email 켜짐**, 최소 비밀번호 6자
+
 - [ ] Supabase → Authentication → URL Configuration
-  - [ ] Site URL: 배포 주소
-  - [ ] Redirect URLs에 배포 주소와 `http://localhost:8787` 추가 (로컬 테스트용)
-- [ ] **[사용자]** 이메일 인증을 켤지 결정 (켜면 가입 후 메일 확인 필요, 무료 플랜은 발송량 제한 있음)
+  - [ ] Site URL: 배포 주소 `https://moa-board.moa-board.workers.dev`
+  - [ ] Redirect URLs에 `https://moa-board.moa-board.workers.dev/**` 와 `http://127.0.0.1:8787/**` 추가 (로컬 테스트용)
+- [ ] **[사용자]** 이메일 인증을 켤지 결정 (지금 켜져 있음. 켜 두면 가입 후 메일의 링크를 눌러야 로그인됨, 무료 플랜은 메일 발송량이 적음)
 
 ### 2-7. 다시 올리기
 

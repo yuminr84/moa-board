@@ -38,6 +38,8 @@
     </form>
   </main>
 
+  <!-- Supabase 라이브러리 (버전 고정, integrity로 파일이 바뀌지 않았는지 브라우저가 확인) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
   <script src="app.js"></script>
   <script>
     const form = document.getElementById("auth-form");
@@ -75,7 +77,18 @@
       const password = form.password.value;
       submit.disabled = true;
       try {
-        mode === "signup" ? await signUp(email, password) : await signIn(email, password);
+        if (mode === "signup") {
+          const { needsConfirm } = await signUp(email, password);
+          if (needsConfirm) {
+            // 메일 확인을 켠 경우: 메일의 링크를 누르면 대시보드로 들어온다
+            submit.disabled = false;
+            setMode("login");
+            form.email.value = email;
+            return showMsg(email + " 로 가입 확인 메일을 보냈습니다. 메일의 링크를 누르면 바로 로그인됩니다.", "ok");
+          }
+        } else {
+          await signIn(email, password);
+        }
       } catch (err) {
         submit.disabled = false;
         return showMsg(err.message, "error");
@@ -84,7 +97,7 @@
     });
 
     // 이미 로그인한 사람은 바로 대시보드로
-    if (currentUser()) location.replace("dashboard.html");
+    currentUser().then(user => { if (user) location.replace("dashboard.html"); });
   </script>
 </body>
 </html>
