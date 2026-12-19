@@ -116,7 +116,8 @@ Supabase는 DB · 로그인 · 사진 저장 · 실시간 알림을 한 번에 �
   - Project URL: `https://aqkagcwtfgpnxcswkmxc.supabase.co`
   - 공개용 키: `default` publishable key (`sb_publishable_…`) 사용 예정 — 웹페이지에 보여도 되는 키
 - [x] 새 프로젝트에 테이블 없음 확인 (빈 상태에서 시작)
-- [ ] **[사용자]** _(추가)_ Aside 브라우저로 이 프로젝트 대시보드를 보려면, `yumin's Org`가 보이는 Supabase 계정으로 로그인해야 함 (지금 Aside에 로그인된 계정에는 이 조직이 안 보임)
+- [x] **[사용자]** _(추가)_ Aside 브라우저에서 `yumin's Org`가 보이는 Supabase 계정으로 다시 로그인
+  - 2026-12-19 Claude 확인: Aside 대시보드에 `yumin's Org`(Free Plan · 프로젝트 1개)가 보이고, `moa-board` 프로젝트 페이지가 열림 → 커넥터와 브라우저가 같은 계정
 - [ ] ⚠️ **service_role / secret key는 절대 코드에 넣지 않는다** (모든 권한을 가진 키)
 
 ### 2-2. 테이블 만들기 (SQL Editor)
